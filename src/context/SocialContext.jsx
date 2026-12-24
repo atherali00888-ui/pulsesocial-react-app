@@ -5,6 +5,50 @@ const SocialContext = createContext(null);
 const API_BASE = 'https://dummyjson.com';
 const FALLBACK_API = 'https://jsonplaceholder.typicode.com';
 
+const PAKISTANI_PROFILES = [
+  { firstName: 'Ather', lastName: 'Ali', username: 'ather_ali', city: 'Lahore', state: 'Punjab', university: 'FAST-NUCES Lahore', role: 'Frontend Developer' },
+  { firstName: 'Muhammad', lastName: 'Saad', username: 'm_saad', city: 'Karachi', state: 'Sindh', university: 'FAST-NUCES Karachi', role: 'Full-Stack Engineer' },
+  { firstName: 'Shameer', lastName: 'Ahmed', username: 'shameer_ahmed', city: 'Islamabad', state: 'ICT', university: 'NUST Islamabad', role: 'UI/UX Designer' },
+  { firstName: 'Ayesha', lastName: 'Khan', username: 'ayesha_khan', city: 'Lahore', state: 'Punjab', university: 'LUMS Lahore', role: 'Product Designer' },
+  { firstName: 'Hamza', lastName: 'Tariq', username: 'hamza_tariq', city: 'Rawalpindi', state: 'Punjab', university: 'COMSATS Islamabad', role: 'Software Engineer' },
+  { firstName: 'Fatima', lastName: 'Zahra', username: 'fatima_zahra', city: 'Karachi', state: 'Sindh', university: 'IBA Karachi', role: 'Data Analyst' },
+  { firstName: 'Usman', lastName: 'Sheikh', username: 'usman_sheikh', city: 'Faisalabad', state: 'Punjab', university: 'UET Lahore', role: 'Backend Developer' },
+  { firstName: 'Zainab', lastName: 'Malik', username: 'zainab_malik', city: 'Multan', state: 'Punjab', university: 'BZU Multan', role: 'Content Creator' },
+  { firstName: 'Bilal', lastName: 'Raza', username: 'bilal_raza', city: 'Peshawar', state: 'KPK', university: 'UET Peshawar', role: 'Mobile App Developer' },
+  { firstName: 'Hira', lastName: 'Noor', username: 'hira_noor', city: 'Islamabad', state: 'ICT', university: 'Quaid-i-Azam University', role: 'Tech Blogger' },
+  { firstName: 'Omar', lastName: 'Farooq', username: 'omar_farooq', city: 'Sialkot', state: 'Punjab', university: 'University of the Punjab', role: 'DevOps Engineer' },
+  { firstName: 'Sana', lastName: 'Javed', username: 'sana_javed', city: 'Quetta', state: 'Balochistan', university: 'BUITEMS Quetta', role: 'QA Engineer' },
+  { firstName: 'Daniyal', lastName: 'Siddiqui', username: 'daniyal_sid', city: 'Hyderabad', state: 'Sindh', university: 'MUET Jamshoro', role: 'React Developer' },
+  { firstName: 'Maham', lastName: 'Qureshi', username: 'maham_qureshi', city: 'Lahore', state: 'Punjab', university: 'ITU Lahore', role: 'Digital Strategist' },
+  { firstName: 'Talha', lastName: 'Mehmood', username: 'talha_mehmood', city: 'Gujranwala', state: 'Punjab', university: 'GIKI Topi', role: 'Cloud Architect' },
+  { firstName: 'Areeba', lastName: 'Hassan', username: 'areeba_hassan', city: 'Karachi', state: 'Sindh', university: 'NED University', role: 'AI Enthusiast' },
+];
+
+const localizeUserToPakistani = (user, index) => {
+  const preset = PAKISTANI_PROFILES[index % PAKISTANI_PROFILES.length];
+  const suffix = index >= PAKISTANI_PROFILES.length ? `${Math.floor(index / PAKISTANI_PROFILES.length) + 1}` : '';
+  const username = `${preset.username}${suffix}`;
+
+  return {
+    ...user,
+    firstName: preset.firstName,
+    lastName: preset.lastName,
+    username,
+    email: `${username}@pulsesocial.pk`,
+    company: {
+      ...user.company,
+      title: preset.role,
+      name: user.company?.name || 'TechPakistan',
+    },
+    address: {
+      ...user.address,
+      city: preset.city,
+      state: preset.state,
+    },
+    university: preset.university,
+  };
+};
+
 const fetchFromFallback = async () => {
   const [postsRes, usersRes, commentsRes] = await Promise.all([
     fetch(`${FALLBACK_API}/posts?_limit=20`),
@@ -108,11 +152,27 @@ export const SocialProvider = ({ children }) => {
         loadedComments = fallback.comments;
       }
 
+      const localizedUsers = loadedUsers.map((user, index) =>
+        localizeUserToPakistani(user, index)
+      );
+
+      const localizedComments = loadedComments.map((comment, index) => {
+        const preset = PAKISTANI_PROFILES[index % PAKISTANI_PROFILES.length];
+        return {
+          ...comment,
+          user: {
+            ...comment.user,
+            username: preset.username,
+            fullName: `${preset.firstName} ${preset.lastName}`,
+          },
+        };
+      });
+
       setPosts(loadedPosts);
-      setUsers(loadedUsers);
+      setUsers(localizedUsers);
 
       // Group comments by postId using spread operator & destructuring
-      const groupedComments = loadedComments.reduce(
+      const groupedComments = localizedComments.reduce(
         (acc, comment) => {
           const { postId } = comment;
           const existing = acc[postId] || [];
