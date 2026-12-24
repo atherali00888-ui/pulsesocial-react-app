@@ -3,6 +3,63 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const SocialContext = createContext(null);
 
 const API_BASE = 'https://dummyjson.com';
+const FALLBACK_API = 'https://jsonplaceholder.typicode.com';
+
+const fetchFromFallback = async () => {
+  const [postsRes, usersRes, commentsRes] = await Promise.all([
+    fetch(`${FALLBACK_API}/posts?_limit=20`),
+    fetch(`${FALLBACK_API}/users`),
+    fetch(`${FALLBACK_API}/comments?_limit=60`),
+  ]);
+
+  if (!postsRes.ok || !usersRes.ok || !commentsRes.ok) {
+    throw new Error('Failed to load data from both primary and fallback APIs.');
+  }
+
+  const [rawPosts, rawUsers, rawComments] = await Promise.all([
+    postsRes.json(),
+    usersRes.json(),
+    commentsRes.json(),
+  ]);
+
+  const mappedUsers = rawUsers.map((u) => {
+    const [firstName, ...rest] = (u.name || 'Member').split(' ');
+    return {
+      id: u.id,
+      firstName,
+      lastName: rest.join(' ') || '',
+      username: u.username,
+      email: u.email,
+      image: `https://api.dicebear.com/9.x/avataaars/svg?seed=${u.username}`,
+      company: { title: u.company?.bs || 'Creator', name: u.company?.name || 'PulseSocial' },
+      address: { city: u.address?.city || 'Global', state: '' },
+      university: 'Community Member',
+    };
+  });
+
+  const mappedPosts = rawPosts.map((p) => ({
+    id: p.id,
+    title: p.title,
+    body: p.body,
+    tags: ['community', 'react'],
+    reactions: { likes: (p.id * 7) % 95 + 5, dislikes: 0 },
+    views: (p.id * 43) % 500 + 50,
+    userId: p.userId,
+  }));
+
+  const mappedComments = rawComments.map((c) => ({
+    id: c.id,
+    body: c.body,
+    postId: c.postId,
+    user: {
+      id: c.id,
+      username: c.email ? c.email.split('@')[0].toLowerCase() : 'member',
+      fullName: c.name || 'Member',
+    },
+  }));
+
+  return { posts: mappedPosts, users: mappedUsers, comments: mappedComments };
+};
 
 export const SocialProvider = ({ children }) => {
   const [posts, setPosts] = useState([]);
@@ -20,27 +77,42 @@ export const SocialProvider = ({ children }) => {
     setError(null);
 
     try {
-      const [postsRes, usersRes, commentsRes] = await Promise.all([
-        fetch(`${API_BASE}/posts?limit=20`),
-        fetch(`${API_BASE}/users?limit=30`),
-        fetch(`${API_BASE}/comments?limit=60`),
-      ]);
+      let loadedPosts = [];
+      let loadedUsers = [];
+      let loadedComments = [];
 
-      if (!postsRes.ok || !usersRes.ok || !commentsRes.ok) {
-        throw new Error('Failed to load data from the social media API.');
+      try {
+        const [postsRes, usersRes, commentsRes] = await Promise.all([
+          fetch(`${API_BASE}/posts?limit=20`),
+          fetch(`${API_BASE}/users?limit=0`),
+          fetch(`${API_BASE}/comments?limit=60`),
+        ]);
+
+        if (!postsRes.ok || !usersRes.ok || !commentsRes.ok) {
+          throw new Error('Primary API error');
+        }
+
+        const [postsData, usersData, commentsData] = await Promise.all([
+          postsRes.json(),
+          usersRes.json(),
+          commentsRes.json(),
+        ]);
+
+        loadedPosts = postsData.posts || [];
+        loadedUsers = usersData.users || [];
+        loadedComments = commentsData.comments || [];
+      } catch {
+        const fallback = await fetchFromFallback();
+        loadedPosts = fallback.posts;
+        loadedUsers = fallback.users;
+        loadedComments = fallback.comments;
       }
 
-      const [postsData, usersData, commentsData] = await Promise.all([
-        postsRes.json(),
-        usersRes.json(),
-        commentsRes.json(),
-      ]);
-
-      setPosts(postsData.posts || []);
-      setUsers(usersData.users || []);
+      setPosts(loadedPosts);
+      setUsers(loadedUsers);
 
       // Group comments by postId using spread operator & destructuring
-      const groupedComments = (commentsData.comments || []).reduce(
+      const groupedComments = loadedComments.reduce(
         (acc, comment) => {
           const { postId } = comment;
           const existing = acc[postId] || [];
