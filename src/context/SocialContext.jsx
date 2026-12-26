@@ -6,22 +6,22 @@ const API_BASE = 'https://dummyjson.com';
 const FALLBACK_API = 'https://jsonplaceholder.typicode.com';
 
 const PAKISTANI_PROFILES = [
-  { firstName: 'Ather', lastName: 'Ali', username: 'ather_ali', city: 'Lahore', state: 'Punjab', university: 'FAST-NUCES Lahore', role: 'Frontend Developer' },
-  { firstName: 'Muhammad', lastName: 'Saad', username: 'm_saad', city: 'Karachi', state: 'Sindh', university: 'FAST-NUCES Karachi', role: 'Full-Stack Engineer' },
-  { firstName: 'Shameer', lastName: 'Ahmed', username: 'shameer_ahmed', city: 'Islamabad', state: 'ICT', university: 'NUST Islamabad', role: 'UI/UX Designer' },
-  { firstName: 'Ayesha', lastName: 'Khan', username: 'ayesha_khan', city: 'Lahore', state: 'Punjab', university: 'LUMS Lahore', role: 'Product Designer' },
-  { firstName: 'Hamza', lastName: 'Tariq', username: 'hamza_tariq', city: 'Rawalpindi', state: 'Punjab', university: 'COMSATS Islamabad', role: 'Software Engineer' },
-  { firstName: 'Fatima', lastName: 'Zahra', username: 'fatima_zahra', city: 'Karachi', state: 'Sindh', university: 'IBA Karachi', role: 'Data Analyst' },
-  { firstName: 'Usman', lastName: 'Sheikh', username: 'usman_sheikh', city: 'Faisalabad', state: 'Punjab', university: 'UET Lahore', role: 'Backend Developer' },
-  { firstName: 'Zainab', lastName: 'Malik', username: 'zainab_malik', city: 'Multan', state: 'Punjab', university: 'BZU Multan', role: 'Content Creator' },
-  { firstName: 'Bilal', lastName: 'Raza', username: 'bilal_raza', city: 'Peshawar', state: 'KPK', university: 'UET Peshawar', role: 'Mobile App Developer' },
-  { firstName: 'Hira', lastName: 'Noor', username: 'hira_noor', city: 'Islamabad', state: 'ICT', university: 'Quaid-i-Azam University', role: 'Tech Blogger' },
-  { firstName: 'Omar', lastName: 'Farooq', username: 'omar_farooq', city: 'Sialkot', state: 'Punjab', university: 'University of the Punjab', role: 'DevOps Engineer' },
-  { firstName: 'Sana', lastName: 'Javed', username: 'sana_javed', city: 'Quetta', state: 'Balochistan', university: 'BUITEMS Quetta', role: 'QA Engineer' },
-  { firstName: 'Daniyal', lastName: 'Siddiqui', username: 'daniyal_sid', city: 'Hyderabad', state: 'Sindh', university: 'MUET Jamshoro', role: 'React Developer' },
-  { firstName: 'Maham', lastName: 'Qureshi', username: 'maham_qureshi', city: 'Lahore', state: 'Punjab', university: 'ITU Lahore', role: 'Digital Strategist' },
-  { firstName: 'Talha', lastName: 'Mehmood', username: 'talha_mehmood', city: 'Gujranwala', state: 'Punjab', university: 'GIKI Topi', role: 'Cloud Architect' },
-  { firstName: 'Areeba', lastName: 'Hassan', username: 'areeba_hassan', city: 'Karachi', state: 'Sindh', university: 'NED University', role: 'AI Enthusiast' },
+  { firstName: 'Ather', lastName: 'Ali', username: 'ather_ali', city: 'Lahore', state: 'Punjab', university: 'FAST-NUCES Lahore', role: 'Frontend Developer', company: 'Systems Limited' },
+  { firstName: 'Muhammad', lastName: 'Saad', username: 'm_saad', city: 'Karachi', state: 'Sindh', university: 'FAST-NUCES Karachi', role: 'Full-Stack Engineer', company: '10Pearls' },
+  { firstName: 'Muzamil', lastName: 'Malik', username: 'muzamil_malik', city: 'Islamabad', state: 'ICT', university: 'NUST Islamabad', role: 'UI/UX Designer', company: 'Arbisoft' },
+  { firstName: 'Ayesha', lastName: 'Khan', username: 'ayesha_khan', city: 'Lahore', state: 'Punjab', university: 'LUMS Lahore', role: 'Product Designer', company: 'Netsol Technologies' },
+  { firstName: 'Hamza', lastName: 'Tariq', username: 'hamza_tariq', city: 'Rawalpindi', state: 'Punjab', university: 'COMSATS Islamabad', role: 'Software Engineer', company: 'Tkxel' },
+  { firstName: 'Fatima', lastName: 'Zahra', username: 'fatima_zahra', city: 'Karachi', state: 'Sindh', university: 'IBA Karachi', role: 'Data Analyst', company: 'Folio3' },
+  { firstName: 'Usman', lastName: 'Sheikh', username: 'usman_sheikh', city: 'Faisalabad', state: 'Punjab', university: 'UET Lahore', role: 'Backend Developer', company: 'Devsinc' },
+  { firstName: 'Zainab', lastName: 'Malik', username: 'zainab_malik', city: 'Multan', state: 'Punjab', university: 'BZU Multan', role: 'Content Creator', company: 'Contour Software' },
+  { firstName: 'Bilal', lastName: 'Raza', username: 'bilal_raza', city: 'Peshawar', state: 'KPK', university: 'UET Peshawar', role: 'Mobile App Developer', company: 'VentureDive' },
+  { firstName: 'Hira', lastName: 'Noor', username: 'hira_noor', city: 'Islamabad', state: 'ICT', university: 'Quaid-i-Azam University', role: 'Tech Blogger', company: 'SadaPay Tech' },
+  { firstName: 'Omar', lastName: 'Farooq', username: 'omar_farooq', city: 'Sialkot', state: 'Punjab', university: 'University of the Punjab', role: 'DevOps Engineer', company: 'Bazaar Technologies' },
+  { firstName: 'Sana', lastName: 'Javed', username: 'sana_javed', city: 'Quetta', state: 'Balochistan', university: 'BUITEMS Quetta', role: 'QA Engineer', company: 'Ibex Pakistan' },
+  { firstName: 'Daniyal', lastName: 'Siddiqui', username: 'daniyal_sid', city: 'Hyderabad', state: 'Sindh', university: 'MUET Jamshoro', role: 'React Developer', company: 'Gaditek' },
+  { firstName: 'Maham', lastName: 'Qureshi', username: 'maham_qureshi', city: 'Lahore', state: 'Punjab', university: 'ITU Lahore', role: 'Digital Strategist', company: 'CureMD' },
+  { firstName: 'Talha', lastName: 'Mehmood', username: 'talha_mehmood', city: 'Gujranwala', state: 'Punjab', university: 'GIKI Topi', role: 'Cloud Architect', company: 'NorthBay Solutions' },
+  { firstName: 'Areeba', lastName: 'Hassan', username: 'areeba_hassan', city: 'Karachi', state: 'Sindh', university: 'NED University', role: 'AI Enthusiast', company: 'NayaPay Tech' },
 ];
 
 const localizeUserToPakistani = (user, index) => {
@@ -38,7 +38,7 @@ const localizeUserToPakistani = (user, index) => {
     company: {
       ...user.company,
       title: preset.role,
-      name: user.company?.name || 'TechPakistan',
+      name: preset.company,
     },
     address: {
       ...user.address,
